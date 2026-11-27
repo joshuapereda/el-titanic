@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Titanic | Pollería y Chifa — Carta Virtual</title>
+  <meta name="description" content="Carta virtual de El Titanic: pollos a la brasa, broaster, parrillas, anticuchos y chifa al wok. Delivery al 931 183 556." />
+  <meta name="theme-color" content="#0E0504" />
+  <link rel="icon" href="assets/logo-navidad.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link rel="preconnect" href="https://upload.wikimedia.org" />
+  <link rel="stylesheet" href="css/styles.css?v=20261127183122" />
+</head>
+<body>
+
+  <div class="xmas-bar">🎄 <b>¡Feliz Navidad!</b> <span class="hide-sm">Celebra estas fiestas con El Titanic ·</span> Delivery al <a href="tel:+51931183556">931 183 556</a> 🎄</div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#inicio" class="brand" aria-label="El Titanic - inicio">
+        <img src="assets/logo-navidad.svg" alt="" class="brand__mark" width="54" height="54" />
+        <span class="brand__text">
+          <small class="brand__el">EL</small>
+          <strong>TITANIC</strong>
+          <small class="brand__sub">Pollería · Chifa</small>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="#inicio">Inicio</a>
+        <a href="#antojos">Categorías</a>
+        <a href="#carta">Carta</a>
+        <a href="#navidad">Navidad</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="header__actions">
+        <a href="tel:+51931183556" class="header__phone">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+          931 183 556
+        </a>
+        <button class="cart-btn" id="cartOpen" aria-label="Ver mi pedido">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-btn__count" id="cartCount">0</span>
+        </button>
+        <button class="burger" id="burger" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="lights" id="lights" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="inicio">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="hero__glow" aria-hidden="true"></div>
+      <canvas class="hero__sparks" id="sparks" aria-hidden="true"></canvas>
+      <div class="hero__word" aria-hidden="true">TITANIC</div>
+      <div class="ornaments" id="ornaments" aria-hidden="true"></div>
+
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <div class="hero__chips">
+            <span class="chip chip--xmas">🎄 Feliz Navidad</span>
+            <span class="chip">🛵 Delivery</span>
+            <span class="chip">🍗 Pollería · 🥢 Chifa</span>
+          </div>
+          <p class="hero__kicker">Navidad con sabor a brasa</p>
+          <h1 class="hero__title">
+            <span class="line">El sabor</span>
+            <span class="line line--gold">que conquista</span>
+          </h1>
+          <p class="hero__lead">Esta Navidad reúne a la familia alrededor de un buen pollo a la brasa, anticuchos y lo mejor del chifa. Mira la carta, arma tu pedido y envíalo por WhatsApp en segundos.</p>
+          <div class="hero__ctas">
+            <a href="#carta" class="btn btn--gold btn--lg">
+              Ver la carta
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#" class="btn btn--wa btn--lg js-wa" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><use href="#i-wa"/></svg>
+              Pedir ahora
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero__ring" aria-hidden="true">
+            <svg viewBox="0 0 400 400"><defs><path id="ringPath" d="M200,200 m-180,0 a180,180 0 1,1 360,0 a180,180 0 1,1 -360,0"/></defs>
+              <text><textPath href="#ringPath">FELIZ NAVIDAD ✦ POLLO A LA BRASA ✦ CHIFA ✦ AL CARBÓN ✦ </textPath></text>
+            </svg>
+          </div>
+          <div class="hero__plate">
+            <img src="https://images.pexels.com/photos/27643014/pexels-photo-27643014.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Pollo a la brasa dorado al carbón" />
+          </div>
+          <div class="orbit orbit--1">
+            <img src="https://images.pexels.com/photos/17025344/pexels-photo-17025344.jpeg?auto=compress&cs=tinysrgb&w=300" alt="" />
+            <span>Chaufa</span>
+          </div>
+          <div class="orbit orbit--2">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Anticuchos_on_a_skewer,_Raices_Peruvian_Cuisine.jpg/330px-Anticuchos_on_a_skewer,_Raices_Peruvian_Cuisine.jpg" alt="" />
+            <span>Anticuchos</span>
+          </div>
+          <div class="orbit orbit--3">
+            <img src="https://images.pexels.com/photos/28503593/pexels-photo-28503593.jpeg?auto=compress&cs=tinysrgb&w=300" alt="" />
+            <span>Lomo saltado</span>
+          </div>
+          <div class="sticker">
+            <small>Pollo entero</small>
+            <strong>S/63</strong>
+            <span>+ papas + ensalada</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#antojos" class="hero__scroll" aria-label="Bajar"><span></span></a>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" id="marquee"></div>
+    </div>
+
+    <!-- ================= CATEGORÍAS ================= -->
+    <section class="section antojos" id="antojos">
+      <div class="container">
+        <header class="section__head">
+          <span class="kicker">¿Qué se te antoja hoy?</span>
+          <h2 class="section__title">Elige tu <em>antojo</em></h2>
+        </header>
+        <div class="bento" id="bento"></div>
+      </div>
+    </section>
+
+    <!-- ================= FAVORITOS ================= -->
+    <section class="section favs" id="navidad">
+      <div class="container">
+        <header class="section__head section__head--row">
+          <div>
+            <span class="kicker">🎄 Especial de Navidad</span>
+            <h2 class="section__title">Para compartir <em>en familia</em></h2>
+          </div>
+          <div class="slider-nav">
+            <button class="round-btn" id="favPrev" aria-label="Anterior">←</button>
+            <button class="round-btn" id="favNext" aria-label="Siguiente">→</button>
+          </div>
+        </header>
+      </div>
+      <div class="fav-track" id="favTrack"></div>
+    </section>
+
+    <!-- ================= CARTA ================= -->
+    <section class="menu" id="carta">
+      <div class="container">
+        <header class="section__head">
+          <span class="kicker">Carta virtual</span>
+          <h2 class="section__title">Nuestra <em>carta</em></h2>
+          <p class="section__sub">Toca <b>+</b> para agregar a tu pedido y envíalo directo por WhatsApp.</p>
+        </header>
+
+        <div class="search">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="search" placeholder="Buscar: chaufa, anticucho, broaster…" autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="tabs-wrap" id="tabsWrap">
+        <div class="container"><div class="tabs" id="tabs" role="tablist"></div></div>
+      </div>
+
+      <div class="container">
+        <div id="menuList"></div>
+        <p class="menu__empty" id="menuEmpty" hidden>No encontramos ese plato 😕 Prueba con otra palabra.</p>
+        <p class="menu__note">Precios en soles (S/). Sujetos a disponibilidad.</p>
+      </div>
+    </section>
+
+    <!-- ================= COMBOS ================= -->
+    <section class="combos" id="combos">
+      <div class="container">
+        <header class="section__head">
+          <span class="kicker">De nuestra carta</span>
+          <h2 class="section__title">Combo &amp; <em>Combox</em></h2>
+        </header>
+      </div>
+      <div class="container combos__grid">
+        <article class="combo combo--main">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Anticuchos!.JPG/960px-Anticuchos!.JPG" alt="Anticuchos al carbón" loading="lazy" />
+          <div class="combo__body">
+            <span class="kicker kicker--solid">Combo</span>
+            <h3>Triple Sabor <em>Titanic</em></h3>
+            <ul>
+              <li>01 anticucho de pollo</li>
+              <li>01 anticucho de carne</li>
+              <li>01 anticucho de corazón</li>
+              <li>Papas fritas · ensalada · cremas</li>
+            </ul>
+            <div class="combo__foot">
+              <div class="burst">S/20</div>
+              <button class="btn btn--gold" data-add="parrillas|Triple Sabor Titanic">Agregar al pedido</button>
+            </div>
+          </div>
+        </article>
+        <article class="combo">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Pollo_a_la_brasa_con_arroz.jpg/500px-Pollo_a_la_brasa_con_arroz.jpg" alt="Mostro" loading="lazy" />
+          <div class="combo__body">
+            <h3>Mostro</h3>
+            <p>1/4 pollo a la brasa + chaufa + papas fritas + ensalada + cremas</p>
+            <div class="combo__foot"><strong>S/17</strong><button class="btn btn--sm btn--light" data-add="brasa|Mostro">Agregar</button></div>
+          </div>
+        </article>
+        <article class="combo">
+          <img src="https://images.pexels.com/photos/34463118/pexels-photo-34463118.jpeg?auto=compress&cs=tinysrgb&w=640" alt="Mostrito" loading="lazy" />
+          <div class="combo__body">
+            <h3>Mostrito</h3>
+            <p>1/8 pollo a la brasa + chaufa + papas fritas + ensalada + cremas</p>
+            <div class="combo__foot"><strong>S/12</strong><button class="btn btn--sm btn--light" data-add="brasa|Mostrito">Agregar</button></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= NOSOTROS ================= -->
+    <section class="section about" id="nosotros">
+      <div class="container about__inner">
+        <div class="about__copy">
+          <span class="kicker">Nuestra esencia</span>
+          <h2 class="section__title">Brasa peruana,<br /><em>alma chifa</em></h2>
+          <p>En El Titanic juntamos dos pasiones bien peruanas: el pollo a la brasa dorado al carbón y la cocina chifa con fuego de wok. Ingredientes frescos cada día, porciones generosas y la atención de siempre.</p>
+        </div>
+        <ul class="pillars">
+          <li><span>🔥</span><strong>Al carbón</strong><p>Dorado lento y sabor ahumado de verdad.</p></li>
+          <li><span>🥢</span><strong>Fuego de wok</strong><p>Chaufas y saltados preparados al momento.</p></li>
+          <li><span>🛵</span><strong>Delivery</strong><p>Tu pedido calientito hasta tu puerta.</p></li>
+          <li><span>❤️</span><strong>Buena atención</strong><p>Sabor, calidad y buen trato. ¡Siempre!</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= CONTACTO ================= -->
+    <section class="section contact" id="contacto">
+      <div class="container">
+        <div class="contact__card">
+          <div class="contact__main">
+            <span class="kicker">Delivery &amp; recojo</span>
+            <h2>¿Pollito para<br />la cena navideña?</h2>
+            <a class="contact__phone" href="tel:+51931183556">931 183 556</a>
+            <div class="hero__ctas">
+              <a class="btn btn--wa btn--lg js-wa" href="#" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><use href="#i-wa"/></svg>
+                Escribir por WhatsApp
+              </a>
+              <a class="btn btn--ghost btn--lg" href="tel:+51931183556">Llamar</a>
+            </div>
+          </div>
+          <ul class="contact__info">
+            <li><span>🕐</span><div><strong>Horario</strong><p>Lunes a domingo · 12:00 m. – 11:00 p. m.</p></div></li>
+            <li><span>📍</span><div><strong>Dirección</strong><p>Av. Principal 123 (actualizar) · Perú</p></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <img src="assets/logo-full-navidad.svg" alt="El Titanic - Pollería y Chifa" class="footer__logo" />
+      <p class="footer__slogan">Sabor, calidad y buena atención. <em>¡Siempre!</em></p>
+      <p class="footer__xmas">🎄 ¡Feliz Navidad y próspero Año Nuevo! 🎄</p>
+      <p class="footer__copy">© <span id="year"></span> El Titanic · Pollería y Chifa · ¡Gracias por preferirnos! ❤</p>
+      <p class="footer__credits">Fotos referenciales: Pexels, Unsplash y Wikimedia Commons (CC BY-SA).</p>
+    </div>
+  </footer>
+
+  <!-- ================= CARRITO ================= -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart" id="cart" aria-label="Tu pedido" aria-hidden="true">
+    <div class="cart__head">
+      <div><h3>Tu pedido</h3><small id="cartSub">0 productos</small></div>
+      <button class="cart__close" id="cartClose" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="cart__body" id="cartBody"></div>
+    <div class="cart__foot">
+      <div class="cart__mode" role="radiogroup">
+        <label><input type="radio" name="mode" value="Delivery" checked /><span>🛵 Delivery</span></label>
+        <label><input type="radio" name="mode" value="Recojo en local" /><span>🏪 Recojo</span></label>
+      </div>
+      <input class="cart__input" type="text" id="custName" placeholder="Tu nombre" />
+      <div class="delivery-box" id="deliveryBox">
+        <button type="button" class="geo-btn" id="geoBtn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <span id="geoLabel">Usar mi ubicación actual</span>
+        </button>
+        <div class="geo-status" id="geoStatus" hidden>
+          <span>📍 <b>Ubicación agregada</b> <a id="geoLink" href="#" target="_blank" rel="noopener">ver en mapa</a></span>
+          <button type="button" class="geo-remove" id="geoRemove" aria-label="Quitar ubicación">✕</button>
+        </div>
+        <input class="cart__input" type="text" id="custAddress" placeholder="Dirección y referencia (ej. casa verde, 2do piso)" />
+        <p class="geo-hint">¿Prefieres? También puedes enviarnos tu ubicación desde WhatsApp (📎 → Ubicación).</p>
+      </div>
+      <div class="cart__total"><span>Total</span><strong id="cartTotal">S/ 0.00</strong></div>
+      <button class="btn btn--wa btn--block btn--lg" id="sendOrder">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><use href="#i-wa"/></svg>
+        Enviar pedido por WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <button class="float-order" id="floatOrder" hidden>
+    <span class="float-order__count" id="floatCount">0</span>
+    <span>Ver mi pedido</span>
+    <strong id="floatTotal">S/ 0.00</strong>
+  </button>
+
+  <a class="float-wa js-wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><use href="#i-wa"/></svg>
+  </a>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <!-- Elegir cómo abrir WhatsApp (solo en computadora) -->
+  <div class="wa-modal" id="waModal" hidden>
+    <div class="wa-modal__box" role="dialog" aria-modal="true" aria-labelledby="waModalTitle">
+      <button class="wa-modal__close" data-wa-close aria-label="Cerrar">✕</button>
+      <div class="wa-modal__icon"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><use href="#i-wa"/></svg></div>
+      <h3 id="waModalTitle">¿Cómo quieres enviar tu pedido?</h3>
+      <p>Tu mensaje ya está listo, solo presiona <b>Enviar</b> en WhatsApp.</p>
+      <button class="btn btn--wa btn--block btn--lg" id="waAppBtn">💻 Abrir WhatsApp (aplicación)</button>
+      <button class="btn btn--ghost btn--block btn--lg" id="waWebBtn">🌐 Usar WhatsApp Web</button>
+      <small>Si tienes WhatsApp instalado en tu computadora, el navegador te pedirá permiso para abrirlo.</small>
+    </div>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.700.6.7.2 1.300.2 1.800.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.700 1 1-3.600-.2-.4A9.800 9.800 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.8L0 24l6.3-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.6-8.4z"/></symbol>
+  </svg>
+
+  <script src="js/menu-data.js?v=20261127183122"></script>
+  <script src="js/app.js?v=20261127183122"></script>
+</body>
+</html>

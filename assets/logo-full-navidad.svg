@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" role="img" aria-label="El Titanic - Pollería y Chifa">
+  <g transform="translate(10 10)">
+  <defs>
+    <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#D8121F"/>
+      <stop offset=".55" stop-color="#FF7A00"/>
+      <stop offset="1" stop-color="#FFD23F"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2A0E0A"/>
+      <stop offset="1" stop-color="#0E0504"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE08A"/>
+      <stop offset=".5" stop-color="#F5B301"/>
+      <stop offset="1" stop-color="#C98A00"/>
+    </linearGradient>
+    <clipPath id="inner"><circle cx="100" cy="100" r="84"/></clipPath>
+  </defs>
+
+  <!-- Sello -->
+  <circle cx="100" cy="100" r="98" fill="url(#gold)"/>
+  <circle cx="100" cy="100" r="92" fill="#C8102E"/>
+  <circle cx="100" cy="100" r="86" fill="url(#bg)"/>
+
+  <g clip-path="url(#inner)">
+
+    <!-- Palitos chinos cruzados (chifa) -->
+    <g stroke-linecap="round">
+      <line x1="30" y1="58" x2="176" y2="150" stroke="url(#gold)" stroke-width="7"/>
+      <line x1="170" y1="40" x2="26" y2="150" stroke="url(#gold)" stroke-width="7"/>
+    </g>
+
+    <!-- Cresta de fuego -->
+    <path d="M70,92 C62,76 70,62 76,50 C78,62 84,66 88,74 C90,62 92,46 102,30 C104,46 112,56 112,70 C116,62 122,58 130,52 C128,66 132,80 124,94 Z" fill="url(#flame)"/>
+
+    <!-- Cabeza y cuello del gallo -->
+    <path d="M60,186 C56,150 60,118 70,100 C78,84 96,74 114,78 C128,81 138,92 138,104 C138,112 134,118 128,124 C120,132 116,146 120,186 Z" fill="#FFF3DC"/>
+
+    <!-- Pico -->
+    <path d="M136,94 L160,104 L136,112 Z" fill="url(#gold)"/>
+    <!-- Barbilla -->
+    <path d="M124,118 C120,132 126,144 133,142 C140,140 140,126 132,114 Z" fill="#D8121F"/>
+    <!-- Ojo -->
+    <circle cx="118" cy="98" r="6" fill="#140806"/>
+    <circle cx="120" cy="96" r="1.8" fill="#fff"/>
+
+    <!-- Olas (guiño al Titanic) -->
+    <path d="M0,168 q12.5,-10 25,0 t25,0 t25,0 t25,0 t25,0 t25,0 t25,0 t25,0 V200 H0 Z" fill="#C8102E"/>
+    <path d="M0,168 q12.5,-10 25,0 t25,0 t25,0 t25,0 t25,0 t25,0 t25,0 t25,0" fill="none" stroke="url(#gold)" stroke-width="4"/>
+  </g>
+
+  <!-- Gorro navideño -->
+  <g transform="rotate(-10 104 80)">
+    <path d="M70,80 C74,52 96,34 124,32 C140,31 152,40 158,54 C150,50 140,50 134,56 C132,64 134,72 138,80 Z" fill="#D8121F"/>
+    <path d="M100,40 C112,34 126,33 136,37" fill="none" stroke="#FF5A66" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+    <rect x="62" y="74" width="84" height="16" rx="8" fill="#FFFFFF"/>
+    <circle cx="160" cy="58" r="10" fill="#FFFFFF"/>
+  </g>
+</g>
+  <text x="236" y="70" font-family="Anton, Impact, 'Arial Black', sans-serif" font-size="30" letter-spacing="10" fill="#F5B301">EL</text>
+  <text x="232" y="150" font-family="Anton, Impact, 'Arial Black', sans-serif" font-size="92" letter-spacing="4" fill="#FFF3DC">TITANIC</text>
+  <rect x="236" y="168" width="40" height="3" fill="#C8102E"/>
+  <text x="288" y="178" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-weight="700" font-size="20" letter-spacing="7" fill="#F5B301">POLLERÍA · CHIFA</text>
+  <rect x="560" y="168" width="40" height="3" fill="#C8102E"/>
+</svg>
