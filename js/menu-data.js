@@ -83,7 +83,7 @@ const MENU = [
 
   /* ================= MENÚ CHIFA ================= */
   { cat: "chifa", name: "Chaufa", price: 12, img: "assets/img/chaufa.webp", desc: "Arroz chaufa al wok." },
-  { cat: "chifa", name: "Combinado", price: 18, img: wm("0/08/Combinado_casero_(Chifa).JPG"), desc: "Combinado chifa." },
+  { cat: "chifa", name: "Combinado", price: 18, img: "assets/img/combinado.webp", desc: "Combinado chifa." },
   { cat: "chifa", name: "Aeropuerto", price: 14, img: "assets/img/aeropuerto.webp", desc: "Aeropuerto chifa." },
   { cat: "chifa", name: "Tallarín Saltado", price: 19, img: wm("1/1e/Tallarin_Saltado_Peru.jpg"), desc: "Tallarín saltado al wok." },
   { cat: "chifa", name: "Pollo Enrollado", price: 14, img: "assets/img/pollo-enrollado.webp", desc: "Pollo enrollado." },
@@ -94,18 +94,18 @@ const MENU = [
   { cat: "chifa", name: "Limoncay", price: 18, img: px(8228459), desc: "Pollo limoncay en salsa de limón." },
   { cat: "chifa", name: "Brócoli con Carne", price: 18, img: px(31867670), desc: "Brócoli con carne." },
   { cat: "chifa", name: "Lomo Saltado", price: 18, img: px(28503593), desc: "Lomo saltado." },
-  { cat: "chifa", name: "Tortilla de Pollo", price: 17, img: px(37287418), desc: "Tortilla de pollo." },
+  { cat: "chifa", name: "Tortilla de Pollo", price: 17, img: "assets/img/tortilla-pollo.webp", desc: "Tortilla de pollo." },
   { cat: "chifa", name: "Alitas con Tamarindo", price: 19, img: px(40070469), desc: "Alitas en salsa de tamarindo." },
   { cat: "chifa", name: "Alitas con Brócoli", price: 18, img: px(37187935), desc: "Alitas con brócoli." },
 
   /* ================= PLATOS A LA CARTA ================= */
   { cat: "carta", name: "Pollo con Verduras", price: 18, img: px(8995196), desc: "Pollo con verduras." },
   { cat: "carta", name: "Tallarín con Pollo en Trozos", price: 19, img: wm("9/95/Tallarin_saltado_con_pollo_en_trozos_28042010.JPG"), desc: "Tallarín con pollo en trozos." },
-  { cat: "carta", name: "Chaufa con Pollo en Trozos", price: 17, img: px(24206106), desc: "Chaufa con pollo en trozos." },
+  { cat: "carta", name: "Chaufa con Pollo en Trozos", price: 17, img: "assets/img/chaufa-pollo-trozos.webp", desc: "Chaufa con pollo en trozos." },
   { cat: "carta", name: "Kaluwantan", price: 19, img: wm("d/df/Kam_lu_wantán.jpg"), desc: "Kaluwantan." },
   { cat: "carta", name: "Pollo Enrollado", price: 19, img: "assets/img/pollo-enrollado.webp", desc: "Pollo enrollado a la carta." },
   { cat: "carta", name: "Chifaucay", price: 18, img: wm("c/c0/Pollo_Chijaukay.jpg"), desc: "Pollo chifaucay." },
-  { cat: "carta", name: "Pollo con Durazno", price: 19, img: px(10692530), desc: "Pollo con durazno." },
+  { cat: "carta", name: "Pollo con Durazno", price: 19, img: "assets/img/pollo-durazno.webp", desc: "Pollo con durazno." },
 
   /* ================= PLATOS ESPECIALES ================= */
   { cat: "especiales", name: "Tallarín Samsin", price: 21, img: wm("a/a3/Tallarines_Chifa.jpg"), desc: "Tallarín samsin." },
