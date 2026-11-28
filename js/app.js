@@ -32,7 +32,8 @@
   const NOTE_CHIPS = {
     brasa: ["Parte pecho", "Parte pierna", "Sin ensalada", "Cremas aparte"],
     broaster: ["Parte pecho", "Parte pierna", "Cremas aparte"],
-    parrillas: ["Bien cocido", "Sin ensalada", "Cremas aparte"],
+    parrillas: ["Papa sancochada", "Papa frita", "Sin ensalada", "Cremas aparte"],
+    guarniciones: [],
     chifa: ["Sin cebolla china", "Sin verduras", "Picante aparte"],
     carta: ["Sin cebolla china", "Sin verduras"],
     especiales: ["Sin cebolla china", "Sin verduras"],
@@ -62,7 +63,7 @@
   $("#marquee").innerHTML = seq + seq;
 
   /* ---------- Bento de categorías ---------- */
-  const tileClass = { brasa: "tile--big", especiales: "tile--wide", bebidas: "tile--wide" };
+  const tileClass = { brasa: "tile--big", especiales: "tile--wide" };
   const tileImg = {
     brasa: px(27643014, 1000),
     broaster: px(16936596, 800),
@@ -70,6 +71,7 @@
     chifa: px(17025344, 800),
     carta: wm("d/df/Kam_lu_wantán.jpg", 960),
     especiales: px(37173662, 800),
+    guarniciones: wm("e/eb/Wan_Tan_frito_peru.jpg", 960),
     bebidas: px(28490841, 900),
   };
   $("#bento").innerHTML = CATEGORIES.map((c) => {
