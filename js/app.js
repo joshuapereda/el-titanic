@@ -31,7 +31,7 @@
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const NOTE_CHIPS = {
     brasa: ["Parte pecho", "Parte pierna", "Sin ensalada", "Cremas aparte"],
-    broaster: ["Parte pecho", "Parte pierna", "Cremas aparte"],
+    broaster: "assets/img/broaster.webp",
     parrillas: ["Papa sancochada", "Papa frita", "Sin ensalada", "Cremas aparte"],
     guarniciones: [],
     chifa: ["Sin cebolla china", "Sin verduras", "Picante aparte"],
@@ -66,9 +66,9 @@
   const tileClass = { brasa: "tile--big", especiales: "tile--wide" };
   const tileImg = {
     brasa: px(27643014, 1000),
-    broaster: px(16936596, 800),
-    parrillas: wm("a/aa/Anticuchos!.JPG", 960),
-    chifa: px(17025344, 800),
+    broaster: "assets/img/broaster.webp",
+    parrillas: "assets/img/triple-sabor.webp",
+    chifa: "assets/img/chaufa.webp",
     carta: wm("d/df/Kam_lu_wantán.jpg", 960),
     especiales: px(37173662, 800),
     guarniciones: wm("e/eb/Wan_Tan_frito_peru.jpg", 960),
