@@ -20,7 +20,7 @@ Todo está en `js/menu-data.js`:
 Dirección y horario se editan en `index.html` (sección `#contacto`).
 
 ## Pedidos por WhatsApp
-- **Horario**: solo se pueden enviar pedidos de 6:00 p. m. a 11:00 p. m. (hora de Perú). Se cambia en `HORARIO` dentro de `js/menu-data.js`.
+- **Horario** (hora de Perú): delivery de 5:30 p. m. a 11:30 p. m.; después solo recojo en local hasta las 12:00 a. m.; luego cerrado. Se cambia en `HORARIO` dentro de `js/menu-data.js`.
 - **Validaciones**: el nombre es obligatorio; para delivery se pide la ubicación actual o la dirección escrita.
 - Antes de abrir WhatsApp se muestra un resumen para confirmar, y luego la pantalla "¡Pedido listo!".
 - Al entrar se muestra un slider de bienvenida (una vez por visita).

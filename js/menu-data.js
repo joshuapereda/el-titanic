@@ -12,8 +12,11 @@
 const WHATSAPP_NUMBER = "51931183556"; // 51 = Perú
 const PHONE_DISPLAY = "931 183 556";
 
-// Horario para recibir pedidos por WhatsApp (hora de Perú, 24 h): de 18:00 a 23:00
-const HORARIO = { abre: 18, cierra: 23, zona: "America/Lima" };
+// Horario para recibir pedidos por WhatsApp (hora de Perú, formato 24 h "HH:MM")
+// - abre: desde esta hora se aceptan pedidos (delivery y recojo)
+// - deliveryHasta: último minuto con delivery (incluido). Después solo recojo en local.
+// - cierra: desde esta hora ya no se aceptan pedidos ("24:00" = medianoche)
+const HORARIO = { abre: "17:30", deliveryHasta: "23:30", cierra: "24:00", zona: "America/Lima" };
 
 const px = (id, w = 640) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
 const wm = (path, w = 500) => {

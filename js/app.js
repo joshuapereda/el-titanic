@@ -361,23 +361,38 @@
     }).formatToParts(nowDate()).map((p) => [p.type, p.value]));
     return { y: +parts.year, mo: +parts.month, d: +parts.day, h: +parts.hour, mi: +parts.minute };
   }
-  const isOpen = () => { const { h } = limaNow(); return h >= HORARIO.abre && h < HORARIO.cierra; };
-  const fmt12 = (h, mi = 0) => `${((h + 11) % 12) + 1}:${pad(mi)} ${h < 12 ? "a. m." : "p. m."}`;
+  const toMin = (hhmm) => { const [h, m] = hhmm.split(":").map(Number); return h * 60 + m; };
+  const H_ABRE = toMin(HORARIO.abre), H_DELIV = toMin(HORARIO.deliveryHasta), H_CIERRA = toMin(HORARIO.cierra);
+  const nowMin = () => { const { h, mi } = limaNow(); return h * 60 + mi; };
+  // Abierto: se aceptan pedidos (al menos recojo)
+  const isOpen = () => { const n = nowMin(); return n >= H_ABRE && n < H_CIERRA; };
+  // Delivery: desde que abre hasta deliveryHasta (incluido ese minuto)
+  const deliveryOk = () => { const n = nowMin(); return n >= H_ABRE && n <= H_DELIV; };
+  const fmtMin = (min) => {
+    const h = Math.floor(min / 60) % 24, mi = min % 60;
+    return `${((h + 11) % 12) + 1}:${pad(mi)} ${h < 12 ? "a. m." : "p. m."}`;
+  };
+  const fmt12 = (h, mi = 0) => fmtMin(h * 60 + mi);
   function opensInText() {
-    const { h, mi } = limaNow();
-    if (h >= HORARIO.cierra) return `Abrimos <b>mañana a las ${fmt12(HORARIO.abre)}</b>`;
-    const mins = HORARIO.abre * 60 - (h * 60 + mi);
+    const n = nowMin();
+    if (n >= H_CIERRA) return `Abrimos <b>mañana a las ${fmtMin(H_ABRE)}</b>`;
+    const mins = H_ABRE - n;
     const hh = Math.floor(mins / 60), mm = mins % 60;
-    return `Abrimos <b>hoy a las ${fmt12(HORARIO.abre)}</b> (en ${[hh ? `${hh} h` : "", mm ? `${mm} min` : ""].filter(Boolean).join(" ")}).`;
+    return `Abrimos <b>hoy a las ${fmtMin(H_ABRE)}</b> (en ${[hh ? `${hh} h` : "", mm ? `${mm} min` : ""].filter(Boolean).join(" ")}).`;
   }
   function refreshOpenStatus() {
-    const open = isOpen();
+    const open = isOpen(), deliv = deliveryOk();
     $$(".js-open-chip").forEach((el) => {
-      el.innerHTML = open ? `<span class="dot"></span> Abierto ahora` : `🔒 Cerrado · abrimos ${fmt12(HORARIO.abre)}`;
+      el.innerHTML = !open ? `🔒 Cerrado · abrimos ${fmtMin(H_ABRE)}`
+        : deliv ? `<span class="dot"></span> Abierto · delivery y recojo`
+        : `🏪 Solo recojo en local`;
       el.classList.toggle("is-closed", !open);
+      el.classList.toggle("is-pickup", open && !deliv);
     });
-    $$(".js-open-status").forEach((el) => (el.textContent = open ? "🟢 Abierto ahora" : "🔴 Cerrado ahora"));
+    $$(".js-open-status").forEach((el) => (el.textContent = !open ? "🔴 Cerrado ahora" : deliv ? "🟢 Abierto ahora" : "🟡 Ahora solo recojo en local"));
     $("#cartClosed").hidden = open;
+    $("#cartPickupOnly").hidden = !open || deliv;
+    $("#modeDeliveryLabel").classList.toggle("is-off", open && !deliv);
   }
   function showHoursModal() {
     const { h, mi } = limaNow();
@@ -385,6 +400,21 @@
     closeCart();
     $("#hoursModal").hidden = false;
   }
+  function showPickupModal() {
+    const { h, mi } = limaNow();
+    $("#pickupNow").innerHTML = `Ahora son las <b>${fmt12(h, mi)}</b>: el delivery es hasta las <b>${fmtMin(H_DELIV)}</b>, pero aún puedes <b>recoger tu pedido en el local</b> hasta las <b>${fmtMin(H_CIERRA)}</b>`;
+    closeCart();
+    $("#orderModal").hidden = true;
+    $("#pickupModal").hidden = false;
+  }
+  $("#pickupSwitch").addEventListener("click", () => {
+    const r = $('input[name="mode"][value="Recojo en local"]');
+    r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true }));
+    $("#addrErr").hidden = true; $("#custAddress").classList.remove("is-invalid"); $("#geoBtn").classList.remove("is-invalid");
+    $("#pickupModal").hidden = true;
+    openCart();
+    toast("🏪 Cambiado a recojo en local");
+  });
   refreshOpenStatus();
   setInterval(refreshOpenStatus, 30000);
 
@@ -507,7 +537,7 @@
   function showConfirm(data) {
     const code = orderCode();
     const msg = buildOrderMessage({ ...data, code });
-    pending = { msg, code };
+    pending = { msg, code, mode: data.mode };
     const rows = Object.entries(cart).map(([id, q]) => {
       const d = byId[id];
       const nt = notes[id]?.trim() ? `<small>📝 ${esc(notes[id].trim())}</small>` : "";
@@ -532,6 +562,7 @@
     const b = e.target.closest("[data-send]");
     if (!b || !pending) return;
     if (!isOpen()) { $("#orderModal").hidden = true; showHoursModal(); return; }
+    if (pending.mode === "Delivery" && !deliveryOk()) { showPickupModal(); return; }
     // Se muestra la confirmación primero: al volver de WhatsApp el cliente la verá.
     $("#sentCode").textContent = `#${pending.code}`;
     $("#sentRetry").href = waLink(pending.msg);
@@ -554,6 +585,7 @@
     if (!cartCount()) { toast("Agrega al menos un plato 🍗"); return; }
     syncNotesFromInputs();
     if (!isOpen()) { showHoursModal(); return; }
+    if ($('input[name="mode"]:checked').value === "Delivery" && !deliveryOk()) { showPickupModal(); return; }
     const data = validateOrder();
     if (!data) return;
     showConfirm(data);
