@@ -18,19 +18,16 @@
   const byId = Object.fromEntries(MENU.map((d) => [d.id, d]));
   const catById = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));
 
-  /* ---------- Carrito persistente ---------- */
+  /* ---------- Carrito (empieza vacío en cada visita; no se guarda al recargar) ---------- */
   let cart = {};
-  try { cart = JSON.parse(localStorage.getItem("titanic-cart")) || {}; } catch { cart = {}; }
-  Object.keys(cart).forEach((k) => { if (!byId[k]) delete cart[k]; });
-  const saveCart = () => localStorage.setItem("titanic-cart", JSON.stringify(cart));
+  try { localStorage.removeItem("titanic-cart"); localStorage.removeItem("titanic-notes"); } catch {} // limpia datos de versiones anteriores
+  const saveCart = () => {};
   const cartCount = () => Object.values(cart).reduce((a, b) => a + b, 0);
   const cartTotal = () => Object.entries(cart).reduce((t, [id, q]) => t + byId[id].price * q, 0);
 
   /* Notas por plato (ej. "parte pecho") */
   let notes = {};
-  try { notes = JSON.parse(localStorage.getItem("titanic-notes")) || {}; } catch { notes = {}; }
-  Object.keys(notes).forEach((k) => { if (!cart[k]) delete notes[k]; });
-  const saveNotes = () => localStorage.setItem("titanic-notes", JSON.stringify(notes));
+  const saveNotes = () => {};
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const NOTE_CHIPS = {
     brasa: ["Parte pecho", "Parte pierna", "Sin ensalada", "Cremas aparte"],
@@ -572,11 +569,16 @@
     if (b.dataset.send === "web") window.open(waWeb(pending.msg), "_blank", "noopener");
     else if (isMobile) launchMobile(pending.msg);
     else location.href = waApp(pending.msg);
+    // Pedido enviado: el carrito queda vacío (el mensaje ya está listo en WhatsApp y en "intentarlo de nuevo")
+    setTimeout(emptyCart, 300);
   });
+  function emptyCart() {
+    Object.keys(cart).forEach((id) => { delete cart[id]; refreshControls(id); });
+    notes = {}; updateCartUI();
+  }
   $("#orderEdit").addEventListener("click", () => { $("#orderModal").hidden = true; openCart(); });
   $("#orderNew").addEventListener("click", () => {
-    Object.keys(cart).forEach((id) => { delete cart[id]; refreshControls(id); });
-    notes = {}; saveNotes(); saveCart(); updateCartUI();
+    emptyCart();
     $("#orderModal").hidden = true;
     document.getElementById("carta").scrollIntoView({ behavior: "smooth" });
   });
