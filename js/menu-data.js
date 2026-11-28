@@ -17,7 +17,7 @@ const PHONE_DISPLAY = "931 183 556";
 // - deliveryHasta: último minuto con delivery (incluido). Después solo recojo en local.
 // - cierra: desde esta hora ya no se aceptan pedidos ("24:00" = medianoche)
 // - activo: true = se respeta el horario | false = se aceptan pedidos a cualquier hora (modo prueba)
-const HORARIO = { activo: false, abre: "17:30", deliveryHasta: "23:30", cierra: "24:00", zona: "America/Lima" };
+const HORARIO = { activo: true, abre: "17:30", deliveryHasta: "23:30", cierra: "24:00", zona: "America/Lima" };
 
 const px = (id, w = 640) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
 const wm = (path, w = 500) => {
