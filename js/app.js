@@ -668,7 +668,7 @@
     const el = $("#intro");
     let seen = false;
     try { seen = sessionStorage.getItem("titanic-intro") === "1"; } catch {}
-    if (seen || FROM_QR) return; // desde el QR se va directo a la carta
+    if (seen) return;
     const slides = $$(".intro__slide", el), dots = $$("#introDots button");
     let idx = 0, timer, closed = false;
     el.hidden = false;
@@ -680,7 +680,8 @@
       slides.forEach((s, i) => s.classList.toggle("is-active", i === idx));
       dots.forEach((d, i) => d.classList.toggle("is-active", i === idx));
       clearTimeout(timer);
-      timer = setTimeout(() => (idx < slides.length - 1 ? go(idx + 1) : close()), idx === slides.length - 1 ? 2600 : 1700);
+      // Las primeras láminas avanzan solas; la última ("Ver la carta") se queda hasta que el cliente toque el botón
+      if (idx < slides.length - 1) timer = setTimeout(() => go(idx + 1), 1700);
     };
     function close() {
       if (closed) return;
@@ -692,8 +693,14 @@
     }
     dots.forEach((d, i) => d.addEventListener("click", (e) => { e.stopPropagation(); go(i); }));
     $("#introSkip").addEventListener("click", (e) => { e.stopPropagation(); close(); });
-    $("#introGo").addEventListener("click", (e) => { e.stopPropagation(); close(); setTimeout(() => document.getElementById("carta").scrollIntoView({ behavior: "smooth" }), 400); });
-    el.addEventListener("click", () => (idx < slides.length - 1 ? go(idx + 1) : close()));
+    $("#introGo").addEventListener("click", (e) => {
+      e.stopPropagation(); close();
+      setTimeout(() => {
+        const y = $("#carta").getBoundingClientRect().top + scrollY - $("#header").offsetHeight + 10;
+        scrollTo({ top: y, behavior: "smooth" });
+      }, 380);
+    });
+    el.addEventListener("click", () => { if (idx < slides.length - 1) go(idx + 1); });
     let x0 = null;
     el.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
     el.addEventListener("touchend", (e) => {
