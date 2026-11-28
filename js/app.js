@@ -228,7 +228,7 @@
 
   /* ---------- Panel del pedido ---------- */
   const cartEl = $("#cart"), overlay = $("#overlay");
-  const openCart = () => { cartEl.classList.add("is-open"); overlay.classList.add("is-open"); cartEl.setAttribute("aria-hidden", "false"); };
+  const openCart = () => { refreshOpenStatus(); cartEl.classList.add("is-open"); overlay.classList.add("is-open"); cartEl.setAttribute("aria-hidden", "false"); };
   const closeCart = () => { cartEl.classList.remove("is-open"); overlay.classList.remove("is-open"); cartEl.setAttribute("aria-hidden", "true"); };
   $("#cartOpen").addEventListener("click", openCart);
   $("#floatOrder").addEventListener("click", openCart);
@@ -305,7 +305,7 @@
     geo = g;
     $("#geoStatus").hidden = !g;
     $("#geoBtn").hidden = !!g;
-    if (g) $("#geoLink").href = mapsLink(g);
+    if (g) { $("#geoLink").href = mapsLink(g); $("#addrErr").hidden = true; $("#custAddress").classList.remove("is-invalid"); $("#geoBtn").classList.remove("is-invalid"); }
   }
   $("#geoBtn").addEventListener("click", () => {
     if (!("geolocation" in navigator)) { toast("Tu navegador no permite compartir ubicación. Escribe tu dirección 🙏"); return; }
@@ -326,6 +326,48 @@
   });
   $("#geoRemove").addEventListener("click", () => setGeo(null));
 
+  /* ---------- Horario de atención (hora de Perú) ---------- */
+  const pad = (n) => String(n).padStart(2, "0");
+  const nowDate = () => (window.__TITANIC_TEST_NOW__ ? new Date(window.__TITANIC_TEST_NOW__) : new Date());
+  function limaNow() {
+    const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", {
+      timeZone: HORARIO.zona, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+    }).formatToParts(nowDate()).map((p) => [p.type, p.value]));
+    return { y: +parts.year, mo: +parts.month, d: +parts.day, h: +parts.hour, mi: +parts.minute };
+  }
+  const isOpen = () => { const { h } = limaNow(); return h >= HORARIO.abre && h < HORARIO.cierra; };
+  const fmt12 = (h, mi = 0) => `${((h + 11) % 12) + 1}:${pad(mi)} ${h < 12 ? "a. m." : "p. m."}`;
+  function opensInText() {
+    const { h, mi } = limaNow();
+    if (h >= HORARIO.cierra) return `Abrimos <b>mañana a las ${fmt12(HORARIO.abre)}</b>`;
+    const mins = HORARIO.abre * 60 - (h * 60 + mi);
+    const hh = Math.floor(mins / 60), mm = mins % 60;
+    return `Abrimos <b>hoy a las ${fmt12(HORARIO.abre)}</b> (en ${[hh ? `${hh} h` : "", mm ? `${mm} min` : ""].filter(Boolean).join(" ")}).`;
+  }
+  function refreshOpenStatus() {
+    const open = isOpen();
+    $$(".js-open-chip").forEach((el) => {
+      el.innerHTML = open ? `<span class="dot"></span> Abierto ahora` : `🔒 Cerrado · abrimos ${fmt12(HORARIO.abre)}`;
+      el.classList.toggle("is-closed", !open);
+    });
+    $$(".js-open-status").forEach((el) => (el.textContent = open ? "🟢 Abierto ahora" : "🔴 Cerrado ahora"));
+    $("#cartClosed").hidden = open;
+  }
+  function showHoursModal() {
+    const { h, mi } = limaNow();
+    $("#hoursNow").innerHTML = `Ahora son las <b>${fmt12(h, mi)}</b> en Perú. ${opensInText()}`;
+    closeCart();
+    $("#hoursModal").hidden = false;
+  }
+  refreshOpenStatus();
+  setInterval(refreshOpenStatus, 30000);
+
+  /* ---------- Modales (cerrar) ---------- */
+  $$(".wa-modal").forEach((m) => m.addEventListener("click", (e) => {
+    if (e.target === m || e.target.closest("[data-close], [data-wa-close]")) m.hidden = true;
+  }));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") $$(".wa-modal").forEach((m) => (m.hidden = true)); });
+
   /* ---------- WhatsApp ---------- */
   const waLink = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
   const waApp = (text) => `whatsapp://send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(text)}`;
@@ -333,31 +375,28 @@
   const UA = navigator.userAgent;
   const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(UA) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(UA));
 
-  /* Abre WhatsApp:
-     - Celular: abre la APP directo (whatsapp://). Si no está instalada, usa wa.me.
-     - Computadora: deja elegir entre la app de escritorio o WhatsApp Web (directo al chat). */
-  function openWhatsApp(text) {
-    if (isMobile) {
-      let left = false;
-      const mark = () => { left = true; };
-      window.addEventListener("blur", mark, { once: true });
-      document.addEventListener("visibilitychange", mark, { once: true });
-      location.href = waApp(text);
-      setTimeout(() => {
-        window.removeEventListener("blur", mark);
-        document.removeEventListener("visibilitychange", mark);
-        if (!left && !document.hidden) location.href = waLink(text);
-      }, 1800);
-      return;
-    }
-    const modal = $("#waModal");
-    closeCart();
-    modal.hidden = false;
-    $("#waAppBtn").onclick = () => { location.href = waApp(text); closeWaModal(); };
-    $("#waWebBtn").onclick = () => { window.open(waWeb(text), "_blank", "noopener"); closeWaModal(); };
+  /* Celular: abre la APP directo (whatsapp://) y si no está instalada usa wa.me. */
+  function launchMobile(text) {
+    let left = false;
+    const mark = () => { left = true; };
+    window.addEventListener("blur", mark, { once: true });
+    document.addEventListener("visibilitychange", mark, { once: true });
+    location.href = waApp(text);
+    setTimeout(() => {
+      window.removeEventListener("blur", mark);
+      document.removeEventListener("visibilitychange", mark);
+      if (!left && !document.hidden) location.href = waLink(text);
+    }, 1800);
   }
-  const closeWaModal = () => ($("#waModal").hidden = true);
-  $("#waModal").addEventListener("click", (e) => { if (e.target.id === "waModal" || e.target.closest("[data-wa-close]")) closeWaModal(); });
+  /* Mensaje simple (botones "Pedir ahora", flotante, contacto) */
+  function openWhatsApp(text) {
+    if (!isOpen()) { showHoursModal(); return; }
+    if (isMobile) { launchMobile(text); return; }
+    closeCart();
+    $("#waModal").hidden = false;
+    $("#waAppBtn").onclick = () => { location.href = waApp(text); $("#waModal").hidden = true; };
+    $("#waWebBtn").onclick = () => { window.open(waWeb(text), "_blank", "noopener"); $("#waModal").hidden = true; };
+  }
 
   const HELLO = "¡Hola El Titanic! 👋 Quisiera hacer un pedido.";
   $$(".js-wa").forEach((a) => {
@@ -366,23 +405,18 @@
     a.addEventListener("click", (e) => { e.preventDefault(); openWhatsApp(HELLO); });
   });
 
-  /* Mensaje del pedido con formato de WhatsApp (*negrita*, _cursiva_) */
+  /* ---------- Mensaje del pedido (*negrita*, _cursiva_) ---------- */
   const LINE = "━━━━━━━━━━━━━━━━━━";
-  function buildOrderMessage({ mode, name, addr }) {
-    const now = new Date();
-    const pad = (n) => String(n).padStart(2, "0");
-    const code = `T${pad(now.getDate())}${pad(now.getHours())}${pad(now.getMinutes())}`;
-    const fecha = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}`;
-    const hora = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  function buildOrderMessage({ mode, name, addr, code }) {
+    const t = limaNow();
     const items = Object.entries(cart);
     const count = cartCount();
-
     const m = [
       "🎄🍗 *EL TITANIC* 🥢🎄",
       "_Pollería & Chifa_",
       LINE,
       `🧾 *NUEVO PEDIDO* · #${code}`,
-      `📅 ${fecha}  ·  🕐 ${hora}`,
+      `📅 ${pad(t.d)}/${pad(t.mo)}/${t.y}  ·  🕐 ${pad(t.h)}:${pad(t.mi)}`,
       LINE,
       "",
       `🛒 *DETALLE* (${count} ${count === 1 ? "producto" : "productos"})`,
@@ -395,25 +429,108 @@
       if (notes[id]?.trim()) m.push(`      📝 _${notes[id].trim().replace(/[_*~]/g, "")}_`);
     });
     m.push("", LINE, `💰 *TOTAL A PAGAR: ${money(cartTotal())}*`, LINE, "");
-
-    m.push(`👤 *Cliente:* ${name || "_(sin nombre)_"}`);
+    m.push(`👤 *Cliente:* ${name}`);
     m.push(`${mode === "Delivery" ? "🛵" : "🏪"} *Modalidad:* ${mode}`);
     if (mode === "Delivery") {
       if (addr) m.push(`🏠 *Dirección:* ${addr}`);
       if (geo) m.push(`📍 *Ubicación:* ${mapsLink(geo)}`);
-      if (!addr && !geo) m.push("📍 _Te envío mi ubicación por este chat._");
     }
     m.push("", "🙌 _¡Gracias! Quedo atento(a) a la confirmación._");
     return m.join("\n");
   }
 
-  $("#sendOrder").addEventListener("click", () => {
-    if (!cartCount()) { toast("Agrega al menos un plato 🍗"); return; }
-    syncNotesFromInputs();
+  /* ---------- Validaciones ---------- */
+  function setError(inputEl, errEl, show) {
+    errEl.hidden = !show;
+    if (inputEl) inputEl.classList.toggle("is-invalid", show);
+  }
+  function validateOrder() {
     const mode = $('input[name="mode"]:checked').value;
     const name = $("#custName").value.trim();
     const addr = $("#custAddress").value.trim();
-    openWhatsApp(buildOrderMessage({ mode, name, addr }));
+    const nameOk = name.length >= 2;
+    const addrOk = mode !== "Delivery" || !!geo || addr.length >= 5;
+    setError($("#custName"), $("#nameErr"), !nameOk);
+    setError($("#custAddress"), $("#addrErr"), !addrOk);
+    $("#geoBtn").classList.toggle("is-invalid", !addrOk);
+    if (!nameOk || !addrOk) {
+      const first = !nameOk ? $("#custName") : $("#custAddress");
+      first.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => first.focus({ preventScroll: true }), 300);
+      toast(!nameOk ? "✍️ Falta tu nombre" : "📍 Falta tu ubicación o dirección");
+      return null;
+    }
+    return { mode, name, addr };
+  }
+  $("#custName").addEventListener("input", () => {
+    if ($("#custName").value.trim().length >= 2) setError($("#custName"), $("#nameErr"), false);
+  });
+  $("#custAddress").addEventListener("input", () => {
+    if ($("#custAddress").value.trim().length >= 5) {
+      setError($("#custAddress"), $("#addrErr"), false);
+      $("#geoBtn").classList.remove("is-invalid");
+    }
+  });
+
+  /* ---------- Confirmación y envío ---------- */
+  let pending = null; // { msg, code }
+  function orderCode() {
+    const t = limaNow();
+    return `T${pad(t.d)}${pad(t.h)}${pad(t.mi)}${Math.floor(Math.random() * 90 + 10)}`;
+  }
+  function showConfirm(data) {
+    const code = orderCode();
+    const msg = buildOrderMessage({ ...data, code });
+    pending = { msg, code };
+    const rows = Object.entries(cart).map(([id, q]) => {
+      const d = byId[id];
+      const nt = notes[id]?.trim() ? `<small>📝 ${esc(notes[id].trim())}</small>` : "";
+      return `<li><span><b>${q}x</b> ${d.name}${nt}</span><b>${money(d.price * q)}</b></li>`;
+    }).join("");
+    const where = data.mode === "Delivery"
+      ? [data.addr ? `🏠 ${esc(data.addr)}` : "", geo ? "📍 Ubicación actual agregada" : ""].filter(Boolean).join("<br />")
+      : "🏪 Recojo en el local";
+    $("#orderSum").innerHTML = `
+      <ul class="order-items">${rows}</ul>
+      <div class="order-total"><span>Total a pagar</span><strong>${money(cartTotal())}</strong></div>
+      <div class="order-who"><span>👤 ${esc(data.name)}</span><span>${data.mode === "Delivery" ? "🛵 Delivery" : "🏪 Recojo"}</span><span class="order-where">${where}</span></div>`;
+    $("#orderActions").innerHTML = isMobile
+      ? `<button class="btn btn--wa btn--block btn--lg" data-send="app"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><use href="#i-wa"/></svg> Sí, enviar por WhatsApp</button>`
+      : `<button class="btn btn--wa btn--block btn--lg" data-send="app">💻 Enviar con WhatsApp (aplicación)</button>
+         <button class="btn btn--wa-outline btn--block btn--lg" data-send="web">🌐 Enviar con WhatsApp Web</button>`;
+    $$("#orderModal .order-step").forEach((s) => (s.hidden = s.dataset.step !== "confirm"));
+    closeCart();
+    $("#orderModal").hidden = false;
+  }
+  $("#orderActions").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-send]");
+    if (!b || !pending) return;
+    if (!isOpen()) { $("#orderModal").hidden = true; showHoursModal(); return; }
+    // Se muestra la confirmación primero: al volver de WhatsApp el cliente la verá.
+    $("#sentCode").textContent = `#${pending.code}`;
+    $("#sentRetry").href = waLink(pending.msg);
+    $$("#orderModal .order-step").forEach((s) => (s.hidden = s.dataset.step !== "sent"));
+    const chk = $("#orderModal .success-check");
+    chk.classList.remove("play"); void chk.offsetWidth; chk.classList.add("play");
+    if (b.dataset.send === "web") window.open(waWeb(pending.msg), "_blank", "noopener");
+    else if (isMobile) launchMobile(pending.msg);
+    else location.href = waApp(pending.msg);
+  });
+  $("#orderEdit").addEventListener("click", () => { $("#orderModal").hidden = true; openCart(); });
+  $("#orderNew").addEventListener("click", () => {
+    Object.keys(cart).forEach((id) => { delete cart[id]; refreshControls(id); });
+    notes = {}; saveNotes(); saveCart(); updateCartUI();
+    $("#orderModal").hidden = true;
+    document.getElementById("carta").scrollIntoView({ behavior: "smooth" });
+  });
+
+  $("#sendOrder").addEventListener("click", () => {
+    if (!cartCount()) { toast("Agrega al menos un plato 🍗"); return; }
+    syncNotesFromInputs();
+    if (!isOpen()) { showHoursModal(); return; }
+    const data = validateOrder();
+    if (!data) return;
+    showConfirm(data);
   });
 
   /* ---------- Toast ---------- */
@@ -482,6 +599,60 @@
     requestAnimationFrame(tick);
   }
   if (!reduce) { resize(); for (let i = 0; i < 80; i++) parts.push(snow(false)); addEventListener("resize", resize); tick(); }
+
+  /* ---------- Slider de bienvenida (1 vez por visita) ---------- */
+  (function intro() {
+    const el = $("#intro");
+    let seen = false;
+    try { seen = sessionStorage.getItem("titanic-intro") === "1"; } catch {}
+    if (seen) return;
+    const slides = $$(".intro__slide", el), dots = $$("#introDots button");
+    let idx = 0, timer, closed = false;
+    el.hidden = false;
+    document.body.classList.add("intro-open");
+    requestAnimationFrame(() => el.classList.add("is-in"));
+
+    const go = (n) => {
+      idx = n;
+      slides.forEach((s, i) => s.classList.toggle("is-active", i === idx));
+      dots.forEach((d, i) => d.classList.toggle("is-active", i === idx));
+      clearTimeout(timer);
+      timer = setTimeout(() => (idx < slides.length - 1 ? go(idx + 1) : close()), idx === slides.length - 1 ? 4500 : 2800);
+    };
+    function close() {
+      if (closed) return;
+      closed = true; clearTimeout(timer);
+      try { sessionStorage.setItem("titanic-intro", "1"); } catch {}
+      el.classList.add("is-out");
+      document.body.classList.remove("intro-open");
+      setTimeout(() => { el.hidden = true; }, 700);
+    }
+    dots.forEach((d, i) => d.addEventListener("click", (e) => { e.stopPropagation(); go(i); }));
+    $("#introSkip").addEventListener("click", (e) => { e.stopPropagation(); close(); });
+    $("#introGo").addEventListener("click", (e) => { e.stopPropagation(); close(); setTimeout(() => document.getElementById("carta").scrollIntoView({ behavior: "smooth" }), 400); });
+    el.addEventListener("click", () => (idx < slides.length - 1 ? go(idx + 1) : close()));
+    let x0 = null;
+    el.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
+    el.addEventListener("touchend", (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { e.preventDefault(); go(Math.max(0, Math.min(slides.length - 1, idx + (dx < 0 ? 1 : -1)))); }
+    });
+    go(0);
+
+    // nieve suave del intro
+    const c = $("#introSnow"), cx = c.getContext("2d"), r = devicePixelRatio || 1;
+    const fit = () => { c.width = innerWidth * r; c.height = innerHeight * r; };
+    fit(); addEventListener("resize", fit);
+    const fl = Array.from({ length: 70 }, () => ({ x: Math.random() * c.width, y: Math.random() * c.height, s: (Math.random() * 2 + .8) * r, v: (Math.random() * .7 + .3) * r }));
+    (function snow() {
+      if (closed && el.hidden) return;
+      cx.clearRect(0, 0, c.width, c.height);
+      cx.fillStyle = "rgba(255,255,255,.75)";
+      fl.forEach((f) => { f.y += f.v; f.x += Math.sin(f.y / 40) * .3; if (f.y > c.height) { f.y = -5; f.x = Math.random() * c.width; } cx.beginPath(); cx.arc(f.x, f.y, f.s, 0, 7); cx.fill(); });
+      requestAnimationFrame(snow);
+    })();
+  })();
 
   $("#year").textContent = new Date().getFullYear();
   renderMenu();
