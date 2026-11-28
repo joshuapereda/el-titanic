@@ -38,4 +38,8 @@ Para volver al estilo normal: cambiar los logos `logo-navidad` por `logo-mark` e
 Fotos referenciales de Pexels, Unsplash y Wikimedia Commons (CC BY-SA, requiere mencionar la fuente; ya está en el pie de página).
 
 ## Publicar
-Sube la carpeta tal cual a Netlify, Vercel, GitHub Pages o cualquier hosting.
+Web en vivo: **https://polleria-eltitanic.netlify.app** (Netlify, plan gratis).
+Para actualizarla (desde esta carpeta, con sesión de Netlify iniciada):
+```
+npx netlify-cli deploy --prod --dir . --site polleria-eltitanic
+```
