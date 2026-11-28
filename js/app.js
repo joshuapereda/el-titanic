@@ -220,6 +220,7 @@
       if (act === "add") add(id);
       if (act === "inc") setQty(id, (cart[id] || 0) + 1);
       if (act === "dec") setQty(id, (cart[id] || 0) - 1);
+      if (act === "del") { const n = byId[id]?.name; setQty(id, 0); if (n) toast(`🗑️ ${n} eliminado`); }
       return;
     }
     const p = e.target.closest("[data-add]");
@@ -236,9 +237,31 @@
   overlay.addEventListener("click", closeCart);
   document.addEventListener("keydown", (e) => e.key === "Escape" && closeCart());
 
+  /* Vaciar pedido: primer toque pide confirmación, segundo vacía */
+  let clearArmed = false, clearTimer;
+  function resetClear() {
+    clearArmed = false; clearTimeout(clearTimer);
+    const b = $("#cartClear"); b.classList.remove("is-armed"); b.textContent = "🗑️ Vaciar";
+  }
+  $("#cartClear").addEventListener("click", () => {
+    const b = $("#cartClear");
+    if (!clearArmed) {
+      clearArmed = true; b.classList.add("is-armed"); b.textContent = "¿Seguro? Toca otra vez";
+      clearTimer = setTimeout(resetClear, 3000);
+      return;
+    }
+    Object.keys(cart).forEach((id) => { delete cart[id]; refreshControls(id); });
+    notes = {}; saveNotes(); saveCart(); updateCartUI();
+    toast("🗑️ Pedido vaciado");
+  });
+
   function updateCartUI() {
     const count = cartCount(), total = cartTotal();
     $("#cartCount").textContent = count;
+    $("#cartBtnTotal").textContent = count ? money(total) : "Vacío";
+    $("#cartOpen").classList.toggle("has-items", count > 0);
+    $("#cartClear").hidden = count === 0;
+    resetClear();
     $("#cartSub").textContent = `${count} ${count === 1 ? "producto" : "productos"}`;
     $("#cartTotal").textContent = money(total);
     $("#floatCount").textContent = count;
@@ -255,6 +278,9 @@
           return `<div class="cart-item">${pic}
             <div><h4>${d.name}</h4><small>${money(d.price * cart[id])}</small></div>
             <div class="qty" data-id="${id}"><button data-act="dec" aria-label="Quitar uno">−</button><span>${cart[id]}</span><button data-act="inc" aria-label="Agregar uno">+</button></div>
+            <button type="button" class="cart-item__del" data-act="del" data-id="${id}" aria-label="Eliminar ${d.name}" title="Eliminar">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+            </button>
             <div class="cart-note" data-note-id="${id}">
               <label class="cart-note__field">
                 <span>✏️</span>
@@ -617,7 +643,7 @@
       slides.forEach((s, i) => s.classList.toggle("is-active", i === idx));
       dots.forEach((d, i) => d.classList.toggle("is-active", i === idx));
       clearTimeout(timer);
-      timer = setTimeout(() => (idx < slides.length - 1 ? go(idx + 1) : close()), idx === slides.length - 1 ? 4500 : 2800);
+      timer = setTimeout(() => (idx < slides.length - 1 ? go(idx + 1) : close()), idx === slides.length - 1 ? 2600 : 1700);
     };
     function close() {
       if (closed) return;
@@ -625,7 +651,7 @@
       try { sessionStorage.setItem("titanic-intro", "1"); } catch {}
       el.classList.add("is-out");
       document.body.classList.remove("intro-open");
-      setTimeout(() => { el.hidden = true; }, 700);
+      setTimeout(() => { el.hidden = true; }, 420);
     }
     dots.forEach((d, i) => d.addEventListener("click", (e) => { e.stopPropagation(); go(i); }));
     $("#introSkip").addEventListener("click", (e) => { e.stopPropagation(); close(); });
