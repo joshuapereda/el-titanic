@@ -660,12 +660,15 @@
   }
   if (!reduce) { resize(); for (let i = 0; i < 80; i++) parts.push(snow(false)); addEventListener("resize", resize); tick(); }
 
+  /* Entrada desde el QR (…/?carta#carta): sin slider y directo a la carta */
+  const FROM_QR = location.hash === "#carta" || new URLSearchParams(location.search).has("carta");
+
   /* ---------- Slider de bienvenida (1 vez por visita) ---------- */
   (function intro() {
     const el = $("#intro");
     let seen = false;
     try { seen = sessionStorage.getItem("titanic-intro") === "1"; } catch {}
-    if (seen) return;
+    if (seen || FROM_QR) return; // desde el QR se va directo a la carta
     const slides = $$(".intro__slide", el), dots = $$("#introDots button");
     let idx = 0, timer, closed = false;
     el.hidden = false;
@@ -717,4 +720,13 @@
   $("#year").textContent = new Date().getFullYear();
   renderMenu();
   updateCartUI();
+
+  if (FROM_QR) {
+    const toCarta = () => {
+      const y = $("#carta").getBoundingClientRect().top + scrollY - $("#header").offsetHeight + 10;
+      scrollTo({ top: y, behavior: "instant" });
+    };
+    requestAnimationFrame(toCarta);
+    addEventListener("load", () => setTimeout(toCarta, 50), { once: true });
+  }
 })();
