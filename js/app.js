@@ -362,9 +362,9 @@
   const H_ABRE = toMin(HORARIO.abre), H_DELIV = toMin(HORARIO.deliveryHasta), H_CIERRA = toMin(HORARIO.cierra);
   const nowMin = () => { const { h, mi } = limaNow(); return h * 60 + mi; };
   // Abierto: se aceptan pedidos (al menos recojo)
-  const isOpen = () => { const n = nowMin(); return n >= H_ABRE && n < H_CIERRA; };
+  const isOpen = () => { if (HORARIO.activo === false) return true; const n = nowMin(); return n >= H_ABRE && n < H_CIERRA; };
   // Delivery: desde que abre hasta deliveryHasta (incluido ese minuto)
-  const deliveryOk = () => { const n = nowMin(); return n >= H_ABRE && n <= H_DELIV; };
+  const deliveryOk = () => { if (HORARIO.activo === false) return true; const n = nowMin(); return n >= H_ABRE && n <= H_DELIV; };
   const fmtMin = (min) => {
     const h = Math.floor(min / 60) % 24, mi = min % 60;
     return `${((h + 11) % 12) + 1}:${pad(mi)} ${h < 12 ? "a. m." : "p. m."}`;
